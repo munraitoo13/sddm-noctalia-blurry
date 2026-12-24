@@ -272,14 +272,10 @@ Rectangle {
         }
     }
 
-    // Subtle dark gradient backdrop if wallpaper has not been synced yet
+    // Solid dark backdrop if wallpaper has not been synced yet
     Rectangle {
         anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: Qt.lighter(root.surfaceColor, 1.8) }
-            GradientStop { position: 0.55; color: root.surfaceColor }
-            GradientStop { position: 1.0; color: Qt.darker(root.surfaceColor, 1.4) }
-        }
+        color: root.surfaceColor
     }
 
     // Pre-blurred Noctalia wallpaper (clean Gaussian blur rendered by noctalia-sddm-sync)
@@ -303,16 +299,6 @@ Rectangle {
 
         onStatusChanged: tryFallback()
         Component.onCompleted: tryFallback()
-    }
-
-    // Subtle legibility vignette (keeps dark artwork rich and clean)
-    Rectangle {
-        anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: Qt.rgba(root.surfaceColor.r, root.surfaceColor.g, root.surfaceColor.b, 0.12) }
-            GradientStop { position: 0.5; color: Qt.rgba(root.surfaceColor.r, root.surfaceColor.g, root.surfaceColor.b, 0.22) }
-            GradientStop { position: 1.0; color: Qt.rgba(root.surfaceColor.r * 0.5, root.surfaceColor.g * 0.5, root.surfaceColor.b * 0.5, 0.40) }
-        }
     }
 
     // Click anywhere on background to restore password focus

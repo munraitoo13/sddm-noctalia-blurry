@@ -7,8 +7,10 @@ STATE_FALLBACK="${XDG_STATE_HOME:-$HOME/.local/state}/noctalia-sddm"
 
 MONITOR=""
 BLUR_SIGMA="18"
-RESIZE_MAX="1920x1080>"
-MODULATE="94,108,100"
+RESIZE_MAX="2560x1440>"
+MODULATE="100,100,100"
+DIM_COLOR="#070707"
+DIM_PERCENT="68"
 SYNC_WALLPAPER="true"
 SYNC_COLORS="true"
 
@@ -145,7 +147,7 @@ sync_wallpaper() {
     local src_stat current_stamp
 
     src_stat="$(stat -c '%n|%Y|%s' "$wall" 2>/dev/null || printf '%s' "$wall")"
-    current_stamp="v1-blur${BLUR_SIGMA}|${RESIZE_MAX}|${MODULATE}|${src_stat}"
+    current_stamp="v3-blur${BLUR_SIGMA}|${RESIZE_MAX}|${MODULATE}|${DIM_COLOR}|${DIM_PERCENT}|${src_stat}"
 
     if [ "$force_sync" -eq 0 ] && [ -f "$dest_file" ] && [ -f "$stamp_file" ]; then
         if [ "$(cat "$stamp_file" 2>/dev/null || true)" = "$current_stamp" ]; then
@@ -163,6 +165,7 @@ sync_wallpaper() {
             -resize "$RESIZE_MAX" \
             -blur "0x${BLUR_SIGMA}" \
             -modulate "$MODULATE" \
+            -fill "$DIM_COLOR" -colorize "${DIM_PERCENT}%" \
             -define png:compression-level=6 \
             "$tmp_file" 2>/dev/null; then
             cp -f "$wall" "$tmp_file"
